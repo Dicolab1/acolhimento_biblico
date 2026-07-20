@@ -5,13 +5,23 @@ const normalize = (value = '') => value
   .replace(/[\u0300-\u036f]/g, '')
   .toLowerCase();
 
+function containsKeyword(message, keyword) {
+  const normalizedKeyword = normalize(keyword).trim();
+  const escapedKeyword = normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const boundaryPattern = new RegExp(`(^|[^a-z0-9])${escapedKeyword}(?=$|[^a-z0-9])`);
+  return boundaryPattern.test(message);
+}
+
 function classifyTheme(message) {
   const normalizedMessage = normalize(message);
 
   const ranked = themes
     .map((theme) => {
       const score = theme.keywords.reduce((total, keyword) => {
-        return total + (normalizedMessage.includes(normalize(keyword)) ? 1 : 0);
+        if (!containsKeyword(normalizedMessage, keyword)) return total;
+
+        // Expressões completas são sinais mais específicos do que palavras isoladas.
+        return total + (normalize(keyword).includes(' ') ? 2 : 1);
       }, 0);
       return { ...theme, score };
     })
