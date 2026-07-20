@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acolhimento espiritual com reflexões e referências bíblicas.">
+  <title>Acolhimento Bíblico</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Acolhimento espiritual</span>
+      <h1>Uma palavra de esperança para o seu momento</h1>
+      <p>Conte, com suas palavras, o que está acontecendo. O sistema buscará temas e referências bíblicas relacionadas.</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card form-card" aria-labelledby="form-title">
+      <div class="status <%= apiConfigured ? 'ready' : 'demo' %>">
+        <strong><%= apiConfigured ? 'API.Bible conectada' : 'Modo demonstrativo' %></strong>
+        <span><%= apiConfigured ? 'Os textos dos versículos serão consultados na API.' : 'Configure a chave para mostrar o texto integral dos versículos.' %></span>
+      </div>
+
+      <h2 id="form-title">Como você está se sentindo?</h2>
+      <form id="comfort-form">
+        <label for="message">Descreva o que está vivendo</label>
+        <textarea id="message" name="message" rows="7" maxlength="2000" required placeholder="Exemplo: Tenho me sentido muito ansioso com o futuro e não consigo descansar..."></textarea>
+        <div class="form-footer">
+          <small id="counter">0 / 2000</small>
+          <button type="submit" id="submit-button">Buscar acolhimento</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="card result-card hidden" aria-live="polite"></section>
+
+    <section class="notice">
+      <h2>Importante</h2>
+      <p>Este site não substitui atendimento médico ou psicológico. Em risco imediato, ligue para o SAMU pelo <strong>192</strong>. Para apoio emocional, o CVV atende gratuitamente pelo <strong>188</strong>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Projeto inicial — conteúdo de acolhimento espiritual, sem diagnóstico clínico.</div>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
